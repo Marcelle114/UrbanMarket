@@ -205,16 +205,3 @@ Les variables sensibles sont conservées hors du code source, dans l'environneme
 
 Les éléments de sécurité documentent également les écarts entre les tests réalisés et les mécanismes qui restent à déployer ou à démontrer, notamment les autorisations par identité et la reprise après incident.
 
-## 9. Limites et améliorations identifiées
-
-Le projet constitue un prototype pédagogique et une proposition d'architecture cible. Il ne doit pas être présenté comme une plateforme de production entièrement déployée.
-
-Les principaux axes d'amélioration identifiés sont :
-- compléter et joindre les preuves des expériences TP2 ;
-- finaliser la documentation de la matrice métier TP1 ;
-- renforcer la séparation des accès avec des identités et autorisations adaptées ;
-- formaliser et tester les procédures de sauvegarde et de reprise ;
-- consolider les indicateurs de fraîcheur et les engagements de service ;
-- poursuivre l'optimisation des fichiers et des coûts ;
-- valider les propriétaires de données et les règles de gouvernance.
-
