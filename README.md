@@ -56,7 +56,7 @@ Les rapports PDF sont regroupés à la racine du dépôt dans **[`rendus-pdf/`](
 
 | Travail pratique | Rapport |
 |---|---|
-| TP1 — Besoins métier et organisation du Data Lake | [Ouvrir le PDF](rendus-pdf/TP1.pdf) · [Fichier](rendus-pdf/TP1.pdf) |
+| TP1 — Besoins métier et organisation du Data Lake | [Ouvrir le PDF](rendus-pdf/TP1.pdf) |
 | TP2 — Formats, performances et partitionnement | [Ouvrir le PDF](rendus-pdf/TP2.pdf) |
 | TP3 — Modélisation décisionnelle et restitution | [Ouvrir le PDF](rendus-pdf/TP3.pdf) |
 | TP4 — Sécurité et RGPD | [Ouvrir le PDF](rendus-pdf/TP4.pdf) |
@@ -177,7 +177,7 @@ Certains traitements nécessitent les données produites aux étapes précédent
 
 ## Sécurité et limites
 
-Les fichiers contenant des secrets, clés d'accès ou mots de passe ne doivent jamais être publiés sur GitHub. Le dépôt contient un fichier `.env.exemple` sans valeurs secrètes ; le fichier réel `.env` doit rester local et ignoré par Git.
+Les fichiers contenant des secrets, clés d'accès ou mots de passe réels ne doivent jamais être publiés sur GitHub. Le fichier `.env.exemple` est un modèle de configuration, tandis que le fichier `.env` réel doit rester local et ignoré par Git. Le fichier Docker Compose contient des identifiants de démonstration destinés à l'environnement local : ils ne doivent pas être réutilisés pour un service exposé ou un environnement partagé. Les valeurs de démonstration doivent être remplacées par des variables d'environnement avant toute utilisation hors du cadre local.
 
 Le projet est un prototype pédagogique et une proposition d'architecture cible, pas une plateforme de production entièrement déployée. La revue TP6 signale notamment les preuves restant à compléter sur les expériences TP2, les autorisations par identité, ainsi que la formalisation et le test de la reprise après incident.
 
