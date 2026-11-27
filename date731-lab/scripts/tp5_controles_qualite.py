@@ -13,6 +13,8 @@ SOURCES = {
     "produits": ("silver", "referentiel/produits/produits.parquet"),
     "fait_ventes": ("gold", "decisionnel/etoile/fait_ventes.parquet"),
     "dim_produit": ("gold", "decisionnel/etoile/dim_produit.parquet"),
+    "dim_magasin": ("gold", "decisionnel/etoile/dim_magasin.parquet"),
+    "dim_client": ("gold", "decisionnel/etoile/dim_client.parquet"),
 }
 tables = {}
 for nom, (zone, cle) in SOURCES.items():
@@ -44,6 +46,31 @@ REGLES = [
      "SELECT CASE WHEN abs((SELECT SUM(montant) FROM fait_ventes) - (SELECT SUM(montant) FROM ventes)) > 1 THEN 1 ELSE 0 END", 0.0, "bloquant"),
     ("fait_ventes", "intégrité", "chaque fait a un produit en dimension",
      "SELECT COUNT(*) FROM fait_ventes f LEFT JOIN dim_produit d USING(id_produit) WHERE d.id_produit IS NULL", 0.0, "bloquant"),
+
+    ("ventes", "intégrité", "magasin connu",
+     """
+     SELECT COUNT(*)
+     FROM ventes v
+     LEFT JOIN dim_magasin m USING(id_magasin)
+     WHERE m.id_magasin IS NULL
+     """, 0.0, "bloquant"),
+
+
+    ("ventes", "intégrité", "client connu ou anonyme",
+    """
+    SELECT COUNT(*)
+    FROM ventes v
+    LEFT JOIN dim_client c
+    ON COALESCE(CAST(v.id_client AS VARCHAR), 'ANONYME')
+        = CAST(c.id_client AS VARCHAR)
+    WHERE c.id_client IS NULL
+    """, 0.0, "bloquant"),
+
+
+    ("ventes", "complétude", "date de vente renseignée",
+     "SELECT COUNT(*) FROM ventes WHERE date_vente IS NULL",
+     0.0, "bloquant"),
+
 ]
 
 resultats = []

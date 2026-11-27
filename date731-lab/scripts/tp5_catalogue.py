@@ -52,6 +52,6 @@ td,th{{border:1px solid #ccd;padding:6px;font-size:14px;vertical-align:top}} th{
 Path("docs").mkdir(exist_ok=True)
 Path("docs/catalogue.html").write_text(html, encoding="utf-8")
 print(f"{len(catalogue)} jeux catalogués, {len(alertes)} alertes")
-for a in alertes[:10]:
+for a in alertes:
     print("  -", a)
 print("Ouvrez docs/catalogue.html dans votre navigateur.")

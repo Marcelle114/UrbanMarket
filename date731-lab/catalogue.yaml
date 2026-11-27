@@ -1,4 +1,8 @@
+
 # Catalogue des données UrbanMarket : une entrée par jeu de données
+
+# ==================== BRONZE ====================
+
 - nom: ventes_brutes
   zone: bronze
   chemin: caisse/ventes/
@@ -7,6 +11,7 @@
   sensibilite: interne
   sources: [systeme_caisse, site_web]
   retention: 5 ans
+
 - nom: clients_bruts
   zone: bronze
   chemin: crm/clients/
@@ -15,6 +20,45 @@
   sensibilite: personnelle
   sources: [crm]
   retention: 3 ans après le dernier achat (RGPD)
+
+- nom: produits_bruts
+  zone: bronze
+  chemin: erp/produits/
+  description: Référentiel brut des produits provenant de l'ERP.
+  proprietaire: Direction des achats
+  sensibilite: interne
+  sources: [erp]
+  retention: 5 ans
+
+- nom: stocks_bruts
+  zone: bronze
+  chemin: erp/stocks/
+  description: Données brutes de stocks provenant de l'ERP.
+  proprietaire: Direction logistique
+  sensibilite: interne
+  sources: [erp]
+  retention: 5 ans
+
+- nom: magasins_bruts
+  zone: bronze
+  chemin: referentiel/magasins/
+  description: Référentiel brut des magasins UrbanMarket.
+  proprietaire: Direction réseau
+  sensibilite: interne
+  sources: [referentiel]
+  retention: 5 ans
+
+- nom: logs_web_bruts
+  zone: bronze
+  chemin: web/logs/
+  description: Journaux bruts des événements du site web.
+  proprietaire: DSI - équipe web
+  sensibilite: interne
+  sources: [site_web]
+  retention: 1 an
+
+# ==================== SILVER ====================
+
 - nom: ventes
   zone: silver
   chemin: commerce/ventes/ventes.parquet
@@ -23,6 +67,7 @@
   sensibilite: interne
   sources: [ventes_brutes]
   retention: 5 ans
+
 - nom: clients
   zone: silver
   chemin: crm/clients/clients.parquet
@@ -31,22 +76,72 @@
   sensibilite: personnelle
   sources: [clients_bruts]
   retention: 3 ans après le dernier achat (RGPD)
+
+- nom: magasins
+  zone: silver
+  chemin: referentiel/magasins/magasins.parquet
+  description: Référentiel des magasins nettoyé et structuré.
+  proprietaire: Direction réseau
+  sensibilite: interne
+  sources: [magasins_bruts]
+  retention: 5 ans
+
+- nom: produits
+  zone: silver
+  chemin: referentiel/produits/produits.parquet
+  description: Référentiel des produits nettoyé et structuré.
+  proprietaire: Direction des achats
+  sensibilite: interne
+  sources: [produits_bruts]
+  retention: 5 ans
+
+- nom: stocks
+  zone: silver
+  chemin: supply/stocks/stocks.parquet
+  description: Données de stocks nettoyées et contrôlées.
+  proprietaire: Direction logistique
+  sensibilite: interne
+  sources: [stocks_bruts]
+  retention: 5 ans
+
+- nom: evenements
+  zone: silver
+  chemin: web/evenements/evenements.parquet
+  description: Événements web structurés à partir des journaux bruts.
+  proprietaire: DSI - équipe web
+  sensibilite: interne
+  sources: [logs_web_bruts]
+  retention: 1 an
+
 - nom: ventes_pseudo
   zone: silver
   chemin: analytique/ventes_pseudo/ventes_pseudo.parquet
   description: Ventes avec identifiant client pseudonymisé, pour les analystes.
   proprietaire: Direction commerciale
   sensibilite: interne
-  sources: [ventes]
+  sources: [ventes, clients]
   retention: 5 ans
+
+- nom: clients_pseudo
+  zone: silver
+  chemin: analytique/clients_pseudo/clients_pseudo.parquet
+  description: Clients pseudonymisés sans nom, prénom, email ni identifiant direct.
+  proprietaire: Direction marketing
+  sensibilite: pseudonymisee
+  sources: [clients]
+  retention: 5 ans
+
+# ==================== GOLD ====================
+
 - nom: fait_ventes
   zone: gold
   chemin: decisionnel/etoile/fait_ventes.parquet
   description: Table de faits du modèle en étoile (une ligne par vente).
   proprietaire: Contrôle de gestion
   sensibilite: interne
-  sources: [ventes]
+  sources: [ventes, dim_date, dim_magasin, dim_produit, dim_client]
   retention: 5 ans
+
 - nom: dim_client
   zone: gold
   chemin: decisionnel/etoile/dim_client.parquet
@@ -54,4 +149,40 @@
   proprietaire: Direction marketing
   sensibilite: interne
   sources: [clients]
+  retention: 5 ans
+
+- nom: dim_date
+  zone: gold
+  chemin: decisionnel/etoile/dim_date.parquet
+  description: Dimension temporelle du modèle en étoile.
+  proprietaire: Contrôle de gestion
+  sensibilite: interne
+  sources: [ventes]
+  retention: 5 ans
+
+- nom: dim_magasin
+  zone: gold
+  chemin: decisionnel/etoile/dim_magasin.parquet
+  description: Dimension des magasins physiques et du canal web.
+  proprietaire: Direction réseau
+  sensibilite: interne
+  sources: [magasins]
+  retention: 5 ans
+
+- nom: dim_produit
+  zone: gold
+  chemin: decisionnel/etoile/dim_produit.parquet
+  description: Dimension des produits avec catégorie et prix catalogue.
+  proprietaire: Direction des achats
+  sensibilite: interne
+  sources: [produits]
+  retention: 5 ans
+
+- nom: ventes_epicerie_mensuelles
+  zone: gold
+  chemin: partage/fournisseur_alpha/ventes_epicerie_mensuelles.parquet
+  description: Agrégat mensuel des ventes de produits de la catégorie Épicerie destiné au fournisseur Alpha.
+  proprietaire: Direction commerciale
+  sensibilite: partagee
+  sources: [fait_ventes, dim_produit, dim_date]
   retention: 5 ans
