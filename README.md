@@ -144,25 +144,25 @@ Le tableau de bord permet de consulter les principaux indicateurs commerciaux d'
 
 ### Vue générale
 
-![Tableau de bord UrbanMarket — Indicateurs principaux](annexes/captures/tableau1.PNG)
+![Tableau de bord UrbanMarket — Indicateurs principaux](date731-lab/docs/annexes/captures/tableau1.PNG)
 
 *Vue synthétique : chiffre d'affaires, évolution par rapport à N-1 et panier moyen.*
 
 ### Analyse temporelle et géographique
 
-![Évolution du chiffre d'affaires et analyse régionale](annexes/captures/tableau2.PNG)
+![Évolution du chiffre d'affaires et analyse régionale](date731-lab/docs/annexes/captures/tableau2.PNG)
 
 *Comparaison du chiffre d'affaires mensuel avec N-1 et répartition du chiffre d'affaires par région.*
 
 ### Performance des magasins
 
-![Chiffre d'affaires des magasins par mois](annexes/captures/tableau3.PNG)
+![Chiffre d'affaires des magasins par mois](date731-lab/docs/annexes/captures/tableau3.PNG)
 
 *Comparaison mensuelle du chiffre d'affaires des différents magasins.*
 
 ### Analyse par canal et par produit
 
-![Répartition du chiffre d'affaires par canal et top produits](annexes/captures/tableau4.PNG)
+![Répartition du chiffre d'affaires par canal et top produits](date731-lab/docs/annexes/captures/tableau4.PNG)
 
 *Contribution des magasins et du web au chiffre d'affaires, ainsi que les produits les plus vendus.*
 
@@ -172,13 +172,13 @@ Les métriques du compte de stockage `stumarket01` ont été consultées depuis 
 
 ### Capacité utilisée
 
-![Métrique Azure — Used capacity](annexes/captures/M1.PNG)
+![Métrique Azure — Used capacity](date731-lab/docs/annexes/captures/M1.PNG)
 
 La capture présente la capacité moyenne utilisée sur la période affichée. La valeur indiquée dans la légende est de **38,2 MiB**.
 
 ### Transactions
 
-![Métrique Azure — Transactions](annexes/captures/M2.PNG)
+![Métrique Azure — Transactions](date731-lab/docs/annexes/captures/M2.PNG)
 
 La capture présente le nombre total de transactions sur la période affichée : **302 transactions**.
 
