@@ -1,144 +1,110 @@
-# UrbanMarket
+# UrbanMarket | Data Lake & Business Intelligence
 
 **DATE731 — Architecture Data Lake et plateformes décisionnelles**  
+**EPSI · Bloc 3 · Novembre 2026**
 
 Projet réalisé par **Marcelle Batupe et Mylene Karat**  
 Enseignant : **Ali Zahaf**
 
 ---
 
-## 1. Présentation du projet
+## Le projet
 
-UrbanMarket est une enseigne de distribution qui s'appuie sur un réseau de magasins physiques et un canal de vente en ligne. Ses données proviennent de plusieurs systèmes.
+UrbanMarket est une enseigne de distribution qui s'appuie sur un réseau de magasins physiques et un canal de vente en ligne. Ses données proviennent de plusieurs systèmes : ventes en magasin, e-commerce, référentiels clients et produits, magasins, stocks et événements web.
 
-L'objectif de ce projet est de concevoir une plateforme de données capable de centraliser ces informations, d'en améliorer la qualité, de les organiser pour les usages métier et de fournir des indicateurs utiles au pilotage commercial.
+L'objectif du projet est de concevoir une plateforme de données capable de centraliser ces informations, d'en améliorer la qualité, de les organiser pour les usages métier et de fournir des indicateurs utiles au pilotage commercial.
 
-Le travail couvre l'ensemble de la chaîne de valorisation de la donnée : de l'ingestion des sources jusqu'à la restitution décisionnelle, en passant par la sécurité, la qualité, la gouvernance et la supervision.
+Le travail couvre la chaîne de valorisation de la donnée, de l'ingestion à la restitution décisionnelle, ainsi que la sécurité, la qualité, la gouvernance et la supervision.
 
-## 2. Vue d'ensemble de l'architecture
+## Architecture de données
 
-Le prototype repose sur une organisation en trois zones, inspirée de l'architecture médaillon :
+Le prototype s'appuie sur une organisation en trois zones, inspirée de l'architecture médaillon :
 
 ```text
- SOURCES MÉTIER
- ┌──────────┬───────────┬──────────┬──────────┐
- │  Caisses │ E-commerce│   ERP    │   CRM    │
- └────┬─────┴─────┬─────┴────┬─────┴────┬─────┘
-      └───────────┴──────────┴──────────┘
-                       │
-                       ▼
-              ┌─────────────────┐
-              │      BRONZE     │
-              │ Données brutes  │
-              │ historisées     │
-              └────────┬────────┘
-                       │
-                       ▼
-              ┌─────────────────┐
-              │      SILVER     │
-              │ Nettoyage       │
-              │ Déduplication   │
-              │ Contrôles       │
-              │ Quarantaine     │
-              └────────┬────────┘
-                       │
-                       ▼
-              ┌─────────────────┐
-              │       GOLD      │
-              │ Modèle en étoile│
-              │ Jeux décisionnels│
-              └────────┬────────┘
-                       │
-                       ▼
-              ┌─────────────────┐
-              │   RESTITUTION   │
-              │ Tableau de bord │
-              │ Indicateurs KPI │
-              └─────────────────┘
+SOURCES MÉTIER
+  Caisses · E-commerce · ERP · CRM · Stocks · Web
+                     │
+                     ▼
+              ┌─────────────┐
+              │   BRONZE    │  Données brutes historisées
+              └──────┬──────┘
+                     ▼
+              ┌─────────────┐
+              │   SILVER    │  Nettoyage · Typage · Contrôles
+              │             │  Déduplication · Quarantaine
+              └──────┬──────┘
+                     ▼
+              ┌─────────────┐
+              │    GOLD     │  Modèle dimensionnel
+              │             │  Jeux de données décisionnels
+              └──────┬──────┘
+                     ▼
+              RESTITUTION / ANALYSE
 ```
 
-| Zone | Fonction | Principes appliqués |
+| Zone | Rôle | Principes |
 |---|---|---|
 | **Bronze** | Accueillir les données sources | Conservation des données brutes et traçabilité des ingestions |
 | **Silver** | Fiabiliser les données | Nettoyage, typage, déduplication, contrôles et gestion des rejets |
 | **Gold** | Préparer les données métier | Modèle dimensionnel et jeux de données destinés à l'analyse |
 
-L'architecture logique cible Azure est documentée dans le dossier de conception. Elle doit être distinguée de l'environnement effectivement utilisé pour exécuter le prototype.
+L'architecture logique cible Azure est documentée dans le dossier de conception. Elle est distinguée des composants effectivement exécutés dans le prototype.
 
-## 3. Travaux réalisés — TP1 à TP6
+## Accès rapide aux livrables PDF
 
-### TP1 — Des besoins métier à l'organisation du Data Lake
+Les rapports PDF sont regroupés à la racine du dépôt dans **[`rendus-pdf/`](rendus-pdf/)** pour être accessibles directement depuis la page d'accueil.
 
-Mise en place du socle de données et des zones Bronze, Silver et Gold.
+| Travail pratique | Rapport |
+|---|---|
+| TP1 — Besoins métier et organisation du Data Lake | [Ouvrir le PDF](rendus-pdf/TP1.pdf) · [Fichier](rendus-pdf/TP1.pdf) |
+| TP2 — Formats, performances et partitionnement | [Ouvrir le PDF](rendus-pdf/TP2.pdf) |
+| TP3 — Modélisation décisionnelle et restitution | [Ouvrir le PDF](rendus-pdf/TP3.pdf) |
+| TP4 — Sécurité et RGPD | [Ouvrir le PDF](rendus-pdf/TP4.pdf) |
+| TP5 — Gouvernance, qualité et supervision | [Ouvrir le PDF](rendus-pdf/TP5.pdf) |
+| TP6 — Revue et défense d'architecture | [Ouvrir le PDF](rendus-pdf/TP6.pdf) |
+| Matrice complémentaire | [Ouvrir le PDF](rendus-pdf/matrice.pdf) |
 
-Travaux principaux :
-- Identification des sources métier et des usages.
-- Organisation des données par zone et domaine.
-- Ingestion et conservation des données brutes.
-- Définition et application de règles de transformation Bronze vers Silver.
-- Gestion des anomalies et des données rejetées.
+## Travaux pratiques
+
+### TP1 — Des besoins métier au Data Lake
+
+Mise en place du socle de données et des zones Bronze, Silver et Gold : identification des sources, organisation des données, ingestion des données brutes, règles de transformation Bronze vers Silver, gestion des anomalies et des données rejetées.
 
 **Livrables :** matrice usages → exigences → composants, règles de passage, organisation du lake et scripts de transformation.
 
 ### TP2 — Formats, performances et partitionnement
 
-Étude des formats de stockage et des stratégies d'organisation des données.
+Comparaison des formats et des stratégies de stockage au moyen des scripts de banc d'essai. Les expériences couvrent CSV, JSON, Parquet compressé, Delta, les stratégies de partitionnement et le phénomène des petits fichiers.
 
-Les comparaisons doivent permettre d'évaluer les compromis entre taille de stockage, temps de lecture, temps d'écriture, nombre de fichiers et coût opérationnel.
-
-**Livrables :** résultats des expériences, tableau comparatif et justification des choix de formats et de partitionnement.
+**Livrables :** scripts d'expérimentation, résultats mesurés et tableau de décision. Les valeurs chiffrées doivent être lues dans le rapport TP2 et ses annexes.
 
 ### TP3 — Modélisation décisionnelle et restitution
 
-Construction d'un modèle dimensionnel destiné à faciliter l'analyse des ventes.
+Construction d'un modèle dimensionnel destiné à faciliter l'analyse des ventes, avec une table de faits et des dimensions permettant d'étudier l'activité par date, magasin, produit et client.
 
-Le modèle repose sur une table de faits et des dimensions permettant d'étudier l'activité selon plusieurs axes : date, magasin, produit et client.
-
-La restitution commerciale permet notamment de suivre :
-- le chiffre d'affaires ;
-- l'évolution du chiffre d'affaires par rapport à N-1 ;
-- le panier moyen ;
-- les performances par région ;
-- les ventes par magasin et par canal ;
-- les produits les plus vendus.
+La restitution commerciale présente notamment le chiffre d'affaires, l'évolution par rapport à N-1, le panier moyen, les performances régionales, les ventes par magasin et par canal ainsi que les produits les plus vendus.
 
 ### TP4 — Sécurité et conformité RGPD
 
-Travaux consacrés à la protection des données et à la maîtrise des accès.
-
-Principaux sujets traités :
-- Analyse des autorisations et des accès au stockage.
-- Pseudonymisation par HMAC-SHA256.
-- Préparation de données destinées à un usage partenaire.
-- Mise en œuvre d'un scénario de droit à l'effacement.
-- Identification des limites des tests d'accès et des contrôles restant à démontrer.
-
-Les preuves disponibles et les limites des tests sont présentées dans le dossier TP4.
+Travaux consacrés à la protection des données et à la maîtrise des accès : analyse des autorisations, pseudonymisation HMAC-SHA256, préparation d'un export partenaire, scénario de droit à l'effacement et documentation des limites des tests réalisés.
 
 ### TP5 — Gouvernance, qualité et supervision
 
-Mise en place d'éléments de gouvernance et de suivi opérationnel.
+Mise en place du catalogue de données, de contrôles qualité et d'éléments de supervision.
 
-Résultats du prototype :
+Résultats du prototype documentés :
 - 20 jeux de données référencés dans le catalogue ;
-- aucune alerte de catalogue lors du dernier contrôle ;
+- zéro alerte de catalogue lors du dernier contrôle exécuté ;
 - 12 règles de qualité exécutées, dont trois règles ajoutées ;
-- un test isolé démontrant le blocage d'une publication en présence d'une anomalie bloquante ;
-- suivi du nombre de fichiers, des volumes et des petits fichiers ;
+- démonstration isolée du blocage d'une publication lorsqu'une anomalie bloquante est détectée ;
+- suivi des volumes, du nombre de fichiers et des petits fichiers ;
 - consultation des métriques du compte de stockage Azure.
 
 ### TP6 — Revue d'architecture et feuille de route
 
-Synthèse des travaux précédents et analyse de l'architecture selon plusieurs critères : besoins métier, sécurité, qualité, disponibilité, performance, coûts, évolutivité et exploitabilité.
+Revue de l'architecture au regard des besoins métier, de la sécurité, de la qualité, de la disponibilité, des performances, des coûts, de l'évolutivité et de l'exploitabilité. Le dossier identifie les risques, les SPOF, les limites et les actions d'amélioration.
 
-Le dossier final présente également :
-- les risques et points uniques de défaillance (SPOF) ;
-- les limites de l'architecture actuelle ;
-- les mesures correctives prioritaires ;
-- une feuille de route d'amélioration ;
-- la préparation de la soutenance.
-
-## 5. Tableau de bord — Pilotage commercial
+## Tableau de bord — Pilotage commercial
 
 Le tableau de bord permet de consulter les principaux indicateurs commerciaux d'UrbanMarket.
 
@@ -146,62 +112,76 @@ Le tableau de bord permet de consulter les principaux indicateurs commerciaux d'
 
 ![Tableau de bord UrbanMarket — Indicateurs principaux](date731-lab/docs/annexes/captures/tableau1.PNG)
 
-*Vue synthétique : chiffre d'affaires, évolution par rapport à N-1 et panier moyen.*
+*Chiffre d'affaires, évolution par rapport à N-1 et panier moyen.*
 
 ### Analyse temporelle et géographique
 
 ![Évolution du chiffre d'affaires et analyse régionale](date731-lab/docs/annexes/captures/tableau2.PNG)
 
-*Comparaison du chiffre d'affaires mensuel avec N-1 et répartition du chiffre d'affaires par région.*
+*Comparaison du chiffre d'affaires mensuel avec N-1 et répartition par région.*
 
 ### Performance des magasins
 
 ![Chiffre d'affaires des magasins par mois](date731-lab/docs/annexes/captures/tableau3.PNG)
 
-*Comparaison mensuelle du chiffre d'affaires des différents magasins.*
+*Comparaison mensuelle du chiffre d'affaires des magasins.*
 
 ### Analyse par canal et par produit
 
 ![Répartition du chiffre d'affaires par canal et top produits](date731-lab/docs/annexes/captures/tableau4.PNG)
 
-*Contribution des magasins et du web au chiffre d'affaires, ainsi que les produits les plus vendus.*
+*Contribution des magasins et du web, et principaux produits vendus.*
 
-## 6. Supervision Azure
+## Supervision Azure
 
-Les métriques du compte de stockage `stumarket01` ont été consultées depuis Azure Monitor.
+Les métriques du compte de stockage `stumarket01` ont été consultées dans Azure Monitor.
 
 ### Capacité utilisée
 
 ![Métrique Azure — Used capacity](date731-lab/docs/annexes/captures/M1.PNG)
 
-La capture présente la capacité moyenne utilisée sur la période affichée. La valeur indiquée dans la légende est de **38,2 MiB**.
+La capture présente une capacité moyenne de **38,2 MiB** sur la période affichée.
 
 ### Transactions
 
 ![Métrique Azure — Transactions](date731-lab/docs/annexes/captures/M2.PNG)
 
-La capture présente le nombre total de transactions sur la période affichée : **302 transactions**.
+La capture présente **302 transactions** sur la période affichée.
 
-Ces métriques constituent des observations ponctuelles de supervision. Elles ne doivent pas être interprétées comme une mesure exhaustive des performances de toute la plateforme.
+Ces métriques sont des observations ponctuelles de supervision et ne constituent pas, à elles seules, une mesure exhaustive des performances ou de la disponibilité de la plateforme.
 
-## 7. Gouvernance et qualité des données
+## Organisation du dépôt
 
-Le catalogue `catalogue.yaml` centralise les informations de gouvernance des jeux de données.
+| Chemin | Contenu |
+|---|---|
+| [`rendus-pdf/`](rendus-pdf/) | Rapports TP1 à TP6 et matrice PDF |
+| [`date731-lab/scripts/`](date731-lab/scripts/) | Scripts Python des traitements et expérimentations |
+| [`date731-lab/docs/`](date731-lab/docs/) | Documentation, preuves TP4 et catalogue HTML |
+| [`date731-lab/docs/annexes/captures/`](date731-lab/docs/annexes/captures/) | Captures du tableau de bord et métriques Azure |
+| [`date731-lab/catalogue.yaml`](date731-lab/catalogue.yaml) | Référentiel de métadonnées et de gouvernance |
+| [`date731-lab/requirements.txt`](date731-lab/requirements.txt) | Dépendances Python du projet |
 
-Les contrôles couvrent notamment :
-- la cohérence des références entre les ventes et les dimensions ;
-- la présence des dates nécessaires ;
-- le suivi de la fraîcheur ;
-- le suivi des données incomplètes ;
-- la traçabilité des résultats des contrôles.
+## Exécution du prototype
 
-Le test de blocage illustre le principe suivant : une anomalie définie comme bloquante doit empêcher la publication du jeu de données concerné.
+Les scripts sont regroupés dans `date731-lab/scripts/`. Les commandes doivent être exécutées depuis le dossier `date731-lab`, dans un environnement Python disposant des dépendances du projet.
 
-## 8. Sécurité et gestion des informations sensibles
+Exemples de traitements TP5 :
 
-Les fichiers contenant des secrets, clés d'accès ou mots de passe ne doivent jamais être publiés dans le dépôt.
+```bash
+python scripts/tp5_catalogue.py
+python scripts/tp5_controles_qualite.py
+python scripts/tp5_supervision.py
+```
 
-Les variables sensibles sont conservées hors du code source, dans l'environnement local. Un éventuel fichier `.env.example` ne contient que des noms de variables et des valeurs fictives.
+Certains traitements nécessitent les données produites aux étapes précédentes et une configuration locale adaptée.
 
-Les éléments de sécurité documentent également les écarts entre les tests réalisés et les mécanismes qui restent à déployer ou à démontrer, notamment les autorisations par identité et la reprise après incident.
+## Sécurité et limites
 
+Les fichiers contenant des secrets, clés d'accès ou mots de passe ne doivent jamais être publiés sur GitHub. Le dépôt contient un fichier `.env.exemple` sans valeurs secrètes ; le fichier réel `.env` doit rester local et ignoré par Git.
+
+Le projet est un prototype pédagogique et une proposition d'architecture cible, pas une plateforme de production entièrement déployée. La revue TP6 signale notamment les preuves restant à compléter sur les expériences TP2, les autorisations par identité, ainsi que la formalisation et le test de la reprise après incident.
+
+---
+
+**UrbanMarket — DATE731**  
+*De la donnée brute à l'aide à la décision.*
