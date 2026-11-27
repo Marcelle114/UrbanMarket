@@ -175,13 +175,3 @@ python scripts/tp5_supervision.py
 
 Certains traitements nécessitent les données produites aux étapes précédentes et une configuration locale adaptée.
 
-## Sécurité et limites
-
-Les fichiers contenant des secrets, clés d'accès ou mots de passe réels ne doivent jamais être publiés sur GitHub. Le fichier `.env.exemple` est un modèle de configuration, tandis que le fichier `.env` réel doit rester local et ignoré par Git. Le fichier Docker Compose contient des identifiants de démonstration destinés à l'environnement local : ils ne doivent pas être réutilisés pour un service exposé ou un environnement partagé. Les valeurs de démonstration doivent être remplacées par des variables d'environnement avant toute utilisation hors du cadre local.
-
-Le projet est un prototype pédagogique et une proposition d'architecture cible, pas une plateforme de production entièrement déployée. La revue TP6 signale notamment les preuves restant à compléter sur les expériences TP2, les autorisations par identité, ainsi que la formalisation et le test de la reprise après incident.
-
----
-
-**UrbanMarket — DATE731**  
-*De la donnée brute à l'aide à la décision.*
